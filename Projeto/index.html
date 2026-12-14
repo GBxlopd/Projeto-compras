@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Lista de Compras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 8h10l-1 11H8L7 8Zm3-3h4l1 3h-6l1-3ZM6 8h12" /></svg>
+        </div>
+        <h1>Minha lista</h1>
+      </div>
+      <button class="icon-button" id="themeButton" type="button" aria-label="Alternar tema">
+        <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z" /></svg>
+      </button>
+    </header>
+
+    <section class="summary" aria-label="Resumo da lista">
+      <div>
+        <p class="eyebrow">Resumo</p>
+        <h2><span id="boughtCount">0</span> de <span id="totalCount">0</span> itens</h2>
+      </div>
+      <div class="progress-ring" id="progressRing" style="--progress: 0deg">
+        <span id="progressPercent">0%</span>
+      </div>
+    </section>
+
+    <form class="add-panel" id="itemForm">
+      <label class="field item-field">
+        <span>Item</span>
+        <input id="itemName" type="text" placeholder="Ex: tomates" maxlength="60" required autocomplete="off">
+      </label>
+      <label class="field quantity-field">
+        <span>Qtd.</span>
+        <input id="itemQuantity" type="number" value="1" min="1" max="99" required>
+      </label>
+      <label class="field category-field">
+        <span>Categoria</span>
+        <select id="itemCategory">
+          <option value="hortifruti">Hortifruti</option>
+          <option value="padaria">Padaria</option>
+          <option value="laticinios">Laticínios</option>
+          <option value="carnes">Carnes</option>
+          <option value="bebidas">Bebidas</option>
+          <option value="limpeza">Limpeza</option>
+          <option value="outros" selected>Outros</option>
+        </select>
+      </label>
+      <button class="add-button" type="submit" aria-label="Adicionar item">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+        <span>Adicionar</span>
+      </button>
+    </form>
+
+    <section class="list-section">
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Filtrar itens">
+          <button class="filter-button active" type="button" data-filter="all">Todos</button>
+          <button class="filter-button" type="button" data-filter="pending">Pendentes</button>
+          <button class="filter-button" type="button" data-filter="bought">Comprados</button>
+        </div>
+        <button class="clear-button" id="clearBought" type="button">Limpar comprados</button>
+      </div>
+
+      <div class="items-list" id="itemsList" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 8h10l-1 11H8L7 8Zm3-3h4l1 3h-6l1-3Z" /></svg>
+        </div>
+        <h3>Sua lista está vazia</h3>
+        <p>Adicione o primeiro item para começar.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="itemTemplate">
+    <article class="item-card">
+      <button class="check-button" type="button" aria-label="Marcar como comprado">
+        <svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg>
+      </button>
+      <div class="item-info">
+        <h3 class="item-name"></h3>
+        <div class="item-meta">
+          <span class="category-badge"></span>
+          <span class="quantity"></span>
+        </div>
+      </div>
+      <button class="delete-button" type="button" aria-label="Excluir item">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5" /></svg>
+      </button>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
